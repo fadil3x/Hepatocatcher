@@ -80,6 +80,6 @@ if errorlevel 1 (
 )
 
 echo.
-echo Termine. Les resultats sont dans le dossier "resultats"/Done. Results are in the "résultats" folder.
+echo Termine. Les resultats sont dans le dossier "resultats"/Done. Results are in the "resultats" folder.
 if exist "%~dp0resultats" start "" "%~dp0resultats"
 pause
