@@ -28,7 +28,7 @@ if errorlevel 1 (
     %PY% -c "import numpy, cv2, skimage, scipy" >nul 2>&1
     if errorlevel 1 (
         echo.
-        echo [ERREUR] L'installation a echoue. Copie le message ci-dessus et envoie-le moi.
+        echo [ERREUR] L'installation a echoue.
         pause
         exit /b 1
     )
@@ -36,7 +36,7 @@ if errorlevel 1 (
 
 rem ---------- 3. Verifier que le script est la ----------
 if not exist "%~dp0HepatocatcherV2.py" (
-    echo [ERREUR] HepatocatcherV2.py doit etre dans le meme dossier que ce fichier.
+    echo [ERREUR] HepatocatcherV2.py doit etre dans le meme dossier que ce fichier/must be in the same folder as file.
     pause
     exit /b 1
 )
@@ -45,12 +45,12 @@ rem ---------- 4. Choisir l'image ----------
 set "TARGET=%~1"
 if not defined TARGET (
     echo.
-    echo Glisse une image ^(ou un dossier^) dans cette fenetre, puis appuie sur Entree :
+    echo Glisse une image ^(ou un dossier^) dans cette fenetre, puis appuie sur Entree /Drop an image ^(or folder^) on this window then press Enter :
     set /p "TARGET="
 )
 set "TARGET=%TARGET:"=%"
 if not defined TARGET (
-    echo Aucune image choisie.
+    echo Aucune image choisie/No image shown.
     pause
     exit /b 1
 )
@@ -62,7 +62,7 @@ if not exist "%TARGET%" (
 
 rem ---------- 5. Choisir le mode ----------
 echo.
-echo   1 = Analyser et sauvegarder les resultats
+echo   1 = Analyser et sauvegarder les resultats / Analyze and save results
 echo   2 = Mode interactif ^(curseurs, touche S pour sauvegarder, Echap pour quitter^)
 choice /c 12 /n /m "Ton choix (1 ou 2) : "
 if errorlevel 2 (
@@ -74,12 +74,12 @@ if errorlevel 2 (
 )
 if errorlevel 1 (
     echo.
-    echo [ERREUR] Le script a rencontre un probleme. Copie le message ci-dessus et envoie-le moi.
+    echo [ERREUR] Le script a rencontre un probleme.
     pause
     exit /b 1
 )
 
 echo.
-echo Termine. Les resultats sont dans le dossier "resultats".
+echo Termine. Les resultats sont dans le dossier "resultats"/Done. Results are in the "résultats" folder.
 if exist "%~dp0resultats" start "" "%~dp0resultats"
 pause
