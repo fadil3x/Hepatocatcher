@@ -35,8 +35,8 @@ As of November 28th, 2026 I have upscaled the project from my Computer Vision Fi
 -A more interactive and userfriendly UI for better understanding and control of the filter
 -A launcher
 -The conversion of the project to a py file instead of a jupyter notebook to make it for flexible to future modifications
+-Implemented Sample Images from the Broad Bioimage Benchmark Collection for more accurate display for stock photos.
 
 ***Things to consider adding
-Much larger sample of test images
-Rework of the original video since I am no longer constrained by the time limit of 1 min imposed by Dr.Hernandez
+
 Recording a demo of Hepatocatcher V2.

@@ -1,5 +1,5 @@
 #Rework on Hepatocatcher through Python 3 
-#Instead of notebook to check efficiency.
+#Instead of notebook to check increase control over previously abstracted variables
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
@@ -540,18 +540,18 @@ def save_outputs(name, bgr, res, out_dir):
 # --------------------------------------------------------------------------------------
 # Graphical interface (Tkinter): calm colours, rounded cards, live preview, FR/EN switch
 # --------------------------------------------------------------------------------------
-THEMES = {
+THEMES = {   # warm palette inspired by liver tissue: burgundy, brown, copper, blush
     "clair": {
-        "bg": "#F3F0E8", "card": "#FBFAF6", "hero": "#1F5F5B", "hero_text": "#F4F1EA",
-        "hero_sub": "#BFD9D2", "text": "#22393A", "muted": "#6F8481", "accent": "#B8902F",
-        "line": "#E4E0D3", "next_bg": "#E4EFE9", "star": "#2F746F",
-        "switch_on": "#1F5F5B", "switch_off": "#C9D3CF", "knob": "#FFFFFF",
+        "bg": "#F6EEEA", "card": "#FFFBF9", "hero": "#7B2D32", "hero_text": "#FBEFEA",
+        "hero_sub": "#EBC3BB", "text": "#3A2321", "muted": "#7E6560", "accent": "#A8472A",
+        "line": "#EADBD5", "next_bg": "#F4E1DA", "star": "#92404A",
+        "switch_on": "#7B2D32", "switch_off": "#D9C6C0", "knob": "#FFFFFF",
     },
     "nuit": {
-        "bg": "#0E2627", "card": "#143335", "hero": "#1C4B4A", "hero_text": "#EEF5F1",
-        "hero_sub": "#9CC5BC", "text": "#E6F0EC", "muted": "#88A5A0", "accent": "#D9B76A",
-        "line": "#1F4547", "next_bg": "#1B4243", "star": "#2A6662",
-        "switch_on": "#5FAF9F", "switch_off": "#38595A", "knob": "#F5F7F4",
+        "bg": "#1E1210", "card": "#2B1A17", "hero": "#5A1F25", "hero_text": "#F6E7E2",
+        "hero_sub": "#DDB0A7", "text": "#F1E2DD", "muted": "#B08F88", "accent": "#E5995F",
+        "line": "#3A2420", "next_bg": "#3A201D", "star": "#7C2F36",
+        "switch_on": "#D0605A", "switch_off": "#4B3531", "knob": "#F7EEEA",
     },
 }
 STATUS_COLORS = {"accepted": "#3FA66B", "too_small": "#B8902F", "too_large": "#D0833A",
@@ -1020,8 +1020,10 @@ if tk is not None:
                     row = tk.Frame(self.pills, bg=self.t["hero"])
                     row.pack(anchor="w")
                     in_row = 0
+                # pastel pill + dark text: readable on the burgundy card and distinct from it
                 tk.Label(row, text="%d %s" % (n, tr("st_" + status)), font=self.f["small"],
-                         bg=STATUS_COLORS[status], fg="#FFFFFF", padx=8, pady=2).pack(side="left", padx=(0, 4), pady=2)
+                         bg=mix(STATUS_COLORS[status], "#FFFFFF", 0.6), fg="#2A1816",
+                         padx=8, pady=2).pack(side="left", padx=(0, 4), pady=2)
                 in_row += 1
 
         def view_image(self):
